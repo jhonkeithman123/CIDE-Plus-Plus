@@ -6,8 +6,15 @@
     "paths": {
       "@/*": ["./*"],
       "components/*": ["components/*"],
-      "screen": ["screen/*"]
+      "screen": ["screen/*"],
+      "shared-utils": ["../../../shared-utils/dist"]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts",
+    "app/components/messageBox.tss"
+  ]
 }

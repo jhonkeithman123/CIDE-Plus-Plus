@@ -1,9 +1,14 @@
 import { Stack, useRouter, useSegments } from "expo-router";
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { EditorContext } from "components/editorContext";
 import { HamburgerMenu, MenuModal } from "components/hamburgerMenu";
-import { ThemeContext } from "components/themeContext";
+import { ThemeContext, type ThemeMode } from "components/themeContext";
 import { useTheme } from "components/theme";
+import {
+  MessageBoxProvider,
+  useMessageBox,
+} from "./components/messageBoxContrext";
+import { Linking } from "react-native";
 
 export default function RootLayout() {
   const [code, setCode] = useState("");
@@ -12,61 +17,164 @@ export default function RootLayout() {
     "system",
   );
   const router = useRouter();
+
+  useEffect(() => {
+    Linking.canOpenURL("termux://")
+      .then((canOpen) => {
+        if (!canOpen) {
+          router.push("/screen/tutorial");
+        }
+      })
+      .catch(() => {
+        router.push("/screen/tutorial");
+      });
+  }, [router]);
+
+  return (
+    <MessageBoxProvider>
+      <ThemeContext.Provider value={{ themeMode, setThemeMode }}>
+        <RootLayoutInner
+          menuVisible={menuVisible}
+          setMenuVisible={setMenuVisible}
+          themeMode={themeMode}
+          setThemeMode={setThemeMode}
+          code={code}
+          setCode={setCode}
+        />
+      </ThemeContext.Provider>
+    </MessageBoxProvider>
+  );
+}
+
+function RootLayoutInner({
+  menuVisible,
+  setMenuVisible,
+  themeMode,
+  setThemeMode,
+  code,
+  setCode,
+}: {
+  menuVisible: boolean;
+  setMenuVisible: React.Dispatch<React.SetStateAction<boolean>>;
+  themeMode: ThemeMode;
+  setThemeMode: (mode: ThemeMode) => void;
+  code: string;
+  setCode: (code: string) => void;
+}) {
   const theme = useTheme(themeMode);
+  const router = useRouter();
   const segments = useSegments() as string[];
   const isOutputScreen =
     segments.includes("screen") && segments.includes("outputScreen");
 
-  // Handlers
-  const onOpen = useCallback(() => {}, []);
-  const onSave = useCallback(() => {}, []);
-  const onCompile = useCallback(() => {}, []);
+  const { showMessageBox } = useMessageBox();
+
+  const onOpen = useCallback(() => {
+    const actionPerformed = true;
+    if (actionPerformed) {
+      showMessageBox({
+        type: "info",
+        title: "Open not implemented yet",
+        message:
+          "The open file feature is not implemented yet. Please stay tuned",
+      });
+    }
+    return actionPerformed;
+  }, [showMessageBox]);
+
+  const onSave = useCallback(() => {
+    const actionPerformed = true;
+    if (actionPerformed) {
+      showMessageBox({
+        type: "info",
+        title: "Save not yet implemented",
+        message: "Saving feature is not yet implemented.",
+      });
+    }
+    return actionPerformed;
+  }, [showMessageBox]);
+
+  const onCompile = useCallback(() => {
+    const actionPerformed = true;
+    if (actionPerformed) {
+      showMessageBox({
+        type: "info",
+        title: "Compile not yet implemented",
+        message: "Compile feature is not yet implemented.",
+      });
+    }
+    return actionPerformed;
+  }, [showMessageBox]);
+
   const onRun = useCallback(() => {
     if (!isOutputScreen) {
       router.push({
         pathname: "/screen/outputScreen",
         params: { output: code },
       });
+      return true;
     }
+    return false;
   }, [router, code, isOutputScreen]);
+
   const onThemeSwitch = useCallback(() => {
-    setThemeMode((prev) =>
-      prev === "light" ? "dark" : prev === "dark" ? "system" : "light",
+    setThemeMode(
+      themeMode === "light"
+        ? "dark"
+        : themeMode === "dark"
+          ? "system"
+          : "light",
     );
     setMenuVisible(false);
-  }, []);
+  }, [themeMode, setThemeMode, setMenuVisible]);
 
   return (
-    <ThemeContext.Provider value={{ themeMode, setThemeMode }}>
-      <EditorContext.Provider
-        value={{ code, setCode, onOpen, onSave, onCompile, onRun }}
-      >
-        <Stack>
-          <Stack.Screen
-            name="index"
-            options={{
-              title: "CIDE++",
-              headerStyle: { backgroundColor: theme.editorBackground },
-              headerTintColor: theme.text,
-              headerTitleStyle: { color: theme.text },
-              headerRight: () => (
-                <HamburgerMenu onPress={() => setMenuVisible(true)} />
-              ),
-            }}
-          />
-        </Stack>
-        <MenuModal
-          visible={menuVisible}
-          onClose={() => setMenuVisible(false)}
-          onOpen={onOpen}
-          onSave={onSave}
-          onCompile={onCompile}
-          onRun={onRun}
-          themeLabel={`Switch Theme (${themeMode})`}
-          onThemeSwitch={onThemeSwitch}
-          themeMode={themeMode}
+    <EditorContext.Provider
+      value={{
+        code,
+        setCode,
+        onOpen,
+        onSave,
+        onCompile,
+        onRun,
+      }}
+    >
+      <Stack>
+        <Stack.Screen
+          name="index"
+          options={{
+            title: "CIDE++",
+            headerStyle: { backgroundColor: theme.editorBackground },
+            headerTintColor: theme.text,
+            headerTitleStyle: { color: theme.text },
+            headerRight: () => (
+              <HamburgerMenu onPress={() => setMenuVisible((prev) => !prev)} />
+            ),
+          }}
         />
-      </EditorContext.Provider>
-    </ThemeContext.Provider>
+      </Stack>
+      <MenuModal
+        visible={menuVisible}
+        onClose={() => setMenuVisible(false)}
+        themeLabel={`Switch Theme (${themeMode})`}
+        onThemeSwitch={() => {
+          onThemeSwitch();
+          setMenuVisible(false);
+        }}
+        themeMode={themeMode}
+        onOpen={() => {
+          if (onOpen()) setMenuVisible(false);
+        }}
+        onSave={() => {
+          if (onSave()) setMenuVisible(false);
+        }}
+        onCompile={() => {
+          if (onCompile()) setMenuVisible(false);
+        }}
+        onRun={() => {
+          if (onRun()) setMenuVisible(false);
+        }}
+      />
+    </EditorContext.Provider>
   );
 }

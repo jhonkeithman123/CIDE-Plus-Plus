@@ -6,8 +6,10 @@ export type {
   EnvironmentStatus,
 } from "types/index";
 
-export { CompilerError } from "error";
+export { CompilerError } from "types/error";
 
 export function log(message: string) {
   console.log(`[LOG]: ${message}`);
 }
+
+export type { MessageBox, MessageBoxType } from "types/messageBox";

@@ -1,13 +1,16 @@
-import React from "react";
+import React, { useState } from "react";
 import { Text, View, StyleSheet, TextInput } from "react-native";
 import { useEditor } from "components/editorContext";
 import { useTheme } from "components/theme";
 import { useThemeMode } from "components/themeContext";
+import type { MessageBox } from "shared-utils";
+import { MessageBoxModal } from "components/messageBox";
 
 export default function Index() {
   const { code, setCode } = useEditor();
   const { themeMode } = useThemeMode();
   const theme = useTheme(themeMode);
+  const [messageBox, setMessageBox] = useState<MessageBox | null>(null);
 
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>
@@ -32,6 +35,12 @@ export default function Index() {
           placeholderTextColor={theme.subtitle}
           autoCapitalize="none"
           autoCorrect={false}
+        />
+
+        <MessageBoxModal
+          visible={!!messageBox}
+          messageBox={messageBox}
+          onClose={() => setMessageBox(null)}
         />
       </View>
     </View>

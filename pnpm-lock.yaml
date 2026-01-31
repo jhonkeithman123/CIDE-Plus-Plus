@@ -98,6 +98,9 @@ importers:
       react-native-worklets:
         specifier: 0.5.1
         version: 0.5.1(@babel/core@7.28.6)(react-native@0.81.5(@babel/core@7.28.6)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0)
+      shared-utils:
+        specifier: workspace:*
+        version: link:../../shared-utils
     devDependencies:
       '@types/react':
         specifier: ~19.1.0
