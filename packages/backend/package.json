@@ -1,0 +1,14 @@
+{
+  "name": "backend",
+  "type": "module",
+  "module": "index.ts",
+  "dependencies": {
+    "shared-utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "CIDE++",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "packages/*/*",
+    "packages/mobile-app/MobileApp"
+  ],
+  "scripts": {
+    "backend": "bun run packages/backend/index.ts",
+    "mobile": "cd packages/mobile-app && bunx --bun react-native start"
+  }
+}
