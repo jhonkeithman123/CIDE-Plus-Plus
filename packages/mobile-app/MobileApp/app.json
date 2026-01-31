@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "CIDE++",
+    "slug": "cidepp",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    }
+  }
+}
