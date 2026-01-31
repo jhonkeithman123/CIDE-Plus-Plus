@@ -1,0 +1,6 @@
+packages:
+  - packages/*/MobileApp
+  - packages/shared-utils
+  - packages/backend
+
+nodeLinker: hoisted

@@ -1,10 +1,10 @@
 {
-  "name": "CIDE++",
   "private": true,
+  "name": "cidepp-monorepo",
   "workspaces": [
-    "packages/*",
-    "packages/*/*",
-    "packages/mobile-app/MobileApp"
+    "packages/backend",
+    "packages/shared-utils",
+    "packages/*/MobileApp"
   ],
   "scripts": {
     "backend": "bun run packages/backend/index.ts",

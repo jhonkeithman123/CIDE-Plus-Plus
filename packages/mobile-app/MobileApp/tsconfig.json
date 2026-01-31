@@ -1,9 +1,13 @@
 {
-  "extends": "@react-native/typescript-config",
+  "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "types": ["jest"],
-    "jsx": "react-native"
+    "strict": true,
+    "baseUrl": "app",
+    "paths": {
+      "@/*": ["./*"],
+      "components/*": ["components/*"],
+      "screen": ["screen/*"]
+    }
   },
-  "include": ["**/*.ts", "**/*.tsx", "src/**/*", "src/types/**.d.ts"],
-  "exclude": ["**/node_modules", "**/Pods"]
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
 }

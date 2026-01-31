@@ -2,6 +2,11 @@
   "name": "backend",
   "type": "module",
   "module": "index.ts",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "bun src/index.ts"
+  },
   "dependencies": {
     "shared-utils": "workspace:*"
   },
