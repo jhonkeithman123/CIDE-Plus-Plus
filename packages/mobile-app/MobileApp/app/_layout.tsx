@@ -9,6 +9,7 @@ import {
   useMessageBox,
 } from "./components/messageBoxContrext";
 import { Linking } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function RootLayout() {
   const [code, setCode] = useState("");
@@ -19,15 +20,30 @@ export default function RootLayout() {
   const router = useRouter();
 
   useEffect(() => {
-    Linking.canOpenURL("termux://")
-      .then((canOpen) => {
-        if (!canOpen) {
+    const checkTutorialStatus = async () => {
+      try {
+        const termuxInstalled = await AsyncStorage.getItem("termux_installed");
+        const canOpen = await Linking.canOpenURL("termux://");
+
+        if (!termuxInstalled && !canOpen) {
           router.push("/screen/tutorial");
         }
-      })
-      .catch(() => {
-        router.push("/screen/tutorial");
-      });
+      } catch (e) {
+        console.error("Failed to check tutorial status:", e);
+        // Fallback to checking Termux URL
+        Linking.canOpenURL("termux://")
+          .then((canOpen) => {
+            if (!canOpen) {
+              router.push("/screen/tutorial");
+            }
+          })
+          .catch(() => {
+            router.push("/screen/tutorial");
+          });
+      }
+    };
+
+    checkTutorialStatus();
   }, [router]);
 
   return (
@@ -128,6 +144,11 @@ function RootLayoutInner({
     setMenuVisible(false);
   }, [themeMode, setThemeMode, setMenuVisible]);
 
+  const onShowTutorial = useCallback(() => {
+    router.push("/screen/tutorial");
+    setMenuVisible(false);
+  }, [router, setMenuVisible]);
+
   return (
     <EditorContext.Provider
       value={{
@@ -157,10 +178,8 @@ function RootLayoutInner({
         visible={menuVisible}
         onClose={() => setMenuVisible(false)}
         themeLabel={`Switch Theme (${themeMode})`}
-        onThemeSwitch={() => {
-          onThemeSwitch();
-          setMenuVisible(false);
-        }}
+        onThemeSwitch={onThemeSwitch}
+        onShowTutorial={onShowTutorial}
         themeMode={themeMode}
         onOpen={() => {
           if (onOpen()) setMenuVisible(false);

@@ -30,6 +30,7 @@ export function MenuModal({
   runDisabled,
   themeLabel,
   onThemeSwitch,
+  onShowTutorial,
   themeMode,
 }: {
   visible: boolean;
@@ -41,6 +42,7 @@ export function MenuModal({
   runDisabled?: boolean;
   themeLabel: string;
   onThemeSwitch: () => void;
+  onShowTutorial: () => void;
   themeMode: ThemeMode;
 }) {
   const theme = useTheme(themeMode);
@@ -56,6 +58,7 @@ export function MenuModal({
           <MenuItem label="Compile" onPress={onCompile} />
           <MenuItem label="Run" onPress={onRun} disabled={runDisabled} />
           <MenuItem label={themeLabel} onPress={onThemeSwitch} />
+          <MenuItem label="Show Tutorial" onPress={onShowTutorial} />
         </View>
       </Pressable>
     </Modal>
